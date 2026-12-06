@@ -6,10 +6,10 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
-from music_project import METHOD_VERSION, __version__
-from music_project.core.analysis import analyze
-from music_project.core.config import Settings
-from music_project.core.files import file_hash, signature
+from wavebound import METHOD_VERSION, __version__
+from wavebound.core.analysis import analyze
+from wavebound.core.config import Settings
+from wavebound.core.files import file_hash, signature
 
 
 def main():

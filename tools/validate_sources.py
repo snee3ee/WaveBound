@@ -8,12 +8,12 @@ import json
 import time
 from pathlib import Path
 
-from music_project import METHOD_VERSION, __version__
-from music_project.core.config import Settings
-from music_project.core.cue import open_cue, track_source
-from music_project.core.files import file_hash, signature
-from music_project.core.sacd import open_sacd
-from music_project.core.sources import analyze_source
+from wavebound import METHOD_VERSION, __version__
+from wavebound.core.config import Settings
+from wavebound.core.cue import open_cue, track_source
+from wavebound.core.files import file_hash, signature
+from wavebound.core.sacd import open_sacd
+from wavebound.core.sources import analyze_source
 
 
 def main():

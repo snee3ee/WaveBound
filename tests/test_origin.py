@@ -8,14 +8,14 @@ import pytest
 from dsd_fixtures import dff, dsf
 from scipy.signal import firwin, lfilter, resample_poly, welch
 
-from music_project.core.analysis import analyze
-from music_project.core.dsd_container import inspect_dsd
-from music_project.core.dsd_decoder import convert_window
-from music_project.core.dsd_native import native_blocks, native_spectra
-from music_project.core.dsd_spectrum import StreamingWelch
-from music_project.core.models import AudioError, AudioInfo
-from music_project.core.origin import investigate_origin
-from music_project.core.origin_calibration import (
+from wavebound.core.analysis import analyze
+from wavebound.core.dsd_container import inspect_dsd
+from wavebound.core.dsd_decoder import convert_window
+from wavebound.core.dsd_native import native_blocks, native_spectra
+from wavebound.core.dsd_spectrum import StreamingWelch
+from wavebound.core.models import AudioError, AudioInfo
+from wavebound.core.origin import investigate_origin
+from wavebound.core.origin_calibration import (
     CANDIDATES,
     CONTROL_FREQUENCIES,
     boundary_chain_valid,
@@ -24,10 +24,10 @@ from music_project.core.origin_calibration import (
     generate_controls,
     response_key,
 )
-from music_project.core.origin_features import boundary_features, noise_features
-from music_project.core.origin_reference import investigate_reference
-from music_project.core.origin_temporal import OriginCollector
-from music_project.core.probe import probe
+from wavebound.core.origin_features import boundary_features, noise_features
+from wavebound.core.origin_reference import investigate_reference
+from wavebound.core.origin_temporal import OriginCollector
+from wavebound.core.probe import probe
 from tools.validate_origin import write_pdm
 
 
@@ -333,7 +333,7 @@ def test_independent_fir_conversion_control_agrees_in_passband(tmp_path, setting
 def test_failed_conversion_calibration_prevents_historical_attribution(
     tmp_path, settings, monkeypatch
 ):
-    from music_project.core.models import Finding
+    from wavebound.core.models import Finding
 
     path = dsf(tmp_path / "chain.dsf", seconds=1.2, rate=2822400)
     info = native_info(path)

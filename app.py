@@ -5,13 +5,13 @@ from pathlib import Path
 
 import streamlit as st
 
-from music_project import __version__
-from music_project.core.config import Settings
-from music_project.core.models import AudioError
+from wavebound import __version__
+from wavebound.core.config import Settings
+from wavebound.core.models import AudioError
 
 os.environ.setdefault("MPLCONFIGDIR", str(Path(__file__).resolve().parent / "data/matplotlib"))
 
-st.set_page_config(page_title="Music Project", page_icon=":material/library_music:", layout="wide")
+st.set_page_config(page_title="WaveBound", page_icon=":material/library_music:", layout="wide")
 st.session_state.setdefault("settings", Settings())
 st.session_state.setdefault("library_root", "")
 st.session_state.setdefault("analysis_result", None)
@@ -30,12 +30,12 @@ pages = [
 ]
 page = st.navigation(
     [
-        st.Page(f"music_project/ui/{name}.py", title=title, icon=f":material/{icon}:")
+        st.Page(f"wavebound/ui/{name}.py", title=title, icon=f":material/{icon}:")
         for name, title, icon in pages
     ]
 )
 st.sidebar.caption(
-    f"Music Project · {__version__}\n\nЛокальный анализ. Исходные файлы сохраняются."
+    f"WaveBound · {__version__}\n\nЛокальный анализ. Исходные файлы сохраняются."
 )
 st.title(page.title)
 try:

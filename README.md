@@ -1,4 +1,4 @@
-# Music Project
+# WaveBound
 
 Локальное приложение для технического анализа аудио, аудита музыкальной библиотеки,
 поиска дубликатов и проверки архивов. Исходные аудиофайлы не изменяются.
@@ -144,7 +144,7 @@ Backend не загружается приложением автоматиче�
 
 ## Проверка реального DSD256
 
-1. Запустите `Music_Project.bat` или `.venv\Scripts\python.exe -m streamlit run app.py`.
+1. Запустите `WaveBound.bat` или `.venv\Scripts\python.exe -m streamlit run app.py`.
 2. Откройте **Анализ файла → Выбрать файл…**, укажите собственный
    `02. The Pink Panther DSD 256fs - 2ch.dsf`. Приложение не ищет его автоматически.
 3. В **Параметры анализа** выберите **Quick Analysis**, **352.8 kHz**, нажмите **Анализировать**.
@@ -161,9 +161,9 @@ Backend не загружается приложением автоматиче�
 Для локального opt-in end-to-end теста, без автоматического поиска файлов:
 
 ```powershell
-$env:MUSIC_PROJECT_DSD_FIXTURE = 'D:\ваша-папка\02. The Pink Panther DSD 256fs - 2ch.dsf'
+$env:WAVEBOUND_DSD_FIXTURE = 'D:\ваша-папка\02. The Pink Panther DSD 256fs - 2ch.dsf'
 .venv\Scripts\python.exe -m pytest tests/test_dsd.py -k real_dsd256 -q
-Remove-Item Env:MUSIC_PROJECT_DSD_FIXTURE
+Remove-Item Env:WAVEBOUND_DSD_FIXTURE
 ```
 
 Без этого пути тест пропускается. Предоставленный владельцем Pink Panther DSD256
@@ -210,7 +210,7 @@ Lock фиксирует установленный набор для Windows/Pyt
 WindowsApps alias, укажите путь к реальному Python. Здесь обнаружен
 `C:\Users\kalos\AppData\Local\Python\pythoncore-3.13-64\python.exe`.
 
-Двойной щелчок по **Music_Project.bat** запускает проектную `.venv`, проверяет зависимости
+Двойной щелчок по **WaveBound.bat** запускает проектную `.venv`, проверяет зависимости
 и запускает Streamlit. Откройте **http://127.0.0.1:8501**.
 Адрес ограничен loopback, сбор статистики Streamlit отключён в проектной конфигурации.
 Настройки backend в интерфейсе действуют до завершения сессии.

@@ -100,7 +100,7 @@ Generated/mock SACD checks cover stereo/multichannel metadata, DSD/DST recogniti
 invalid ISO bounds, missing/incompatible backend, incomplete print protocol and safe
 failure cleanup. These do not validate real multichannel/DST audio. The former
 unconditional SACD skip now becomes an opt-in real end-to-end test when
-`MUSIC_PROJECT_SACD_FIXTURE` is explicitly set. It ran against Aja in the final matrix.
+`WAVEBOUND_SACD_FIXTURE` is explicitly set. It ran against Aja in the final matrix.
 
 AppTest covers album browsing, explicit selection before analysis, selected-track
 coverage, hidden stale results after track changes, unchanged data/backend-free view

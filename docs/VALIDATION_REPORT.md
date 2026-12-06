@@ -1,6 +1,6 @@
 # Validation report — 2026-10-28
 
-Scope: Music Project 0.1.0 functional foundation in the existing local repository.
+Scope: WaveBound 0.1.0 functional foundation in the existing local repository.
 This is not a completion claim for the full master specification.
 
 ## Environment
@@ -23,7 +23,7 @@ All checks passed!
 python -X utf8 -m ruff format --check .
 43 files already formatted
 
-python -X utf8 -m compileall -q music_project app.py tools
+python -X utf8 -m compileall -q wavebound app.py tools
 exit 0
 
 python -m pip check
@@ -47,7 +47,7 @@ No browser rendering, screen-reader or manual listening validation was performed
 
 ## Runtime and launcher
 
-Both direct Streamlit invocation and actual Music_Project.bat execution started a server.
+Both direct Streamlit invocation and actual WaveBound.bat execution started a server.
 After the final launcher fixes, GET http://127.0.0.1:8501/ returned HTTP 200 and
 GET http://127.0.0.1:8501/_stcore/health returned HTTP 200, body `ok`.
 The server binds only 127.0.0.1. Launcher checks the real backends with Python shutil.which.

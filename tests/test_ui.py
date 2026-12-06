@@ -8,7 +8,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def app(tmp_path, monkeypatch):
-    monkeypatch.setenv("MUSIC_PROJECT_DB", str(tmp_path / "ui-index.sqlite3"))
+    monkeypatch.setenv("WAVEBOUND_DB", str(tmp_path / "ui-index.sqlite3"))
     value = AppTest.from_file(str(PROJECT / "app.py"), default_timeout=30).run()
     value.session_state.analysis_view = (
         "expert"  # Preserve the existing expert-navigation regression matrix.
@@ -20,13 +20,13 @@ def app(tmp_path, monkeypatch):
     "page", ["home", "analyzer", "library", "duplicates", "compare", "archive", "tools", "settings"]
 )
 def test_navigation(app, page):
-    app.switch_page(f"music_project/ui/{page}.py").run()
+    app.switch_page(f"wavebound/ui/{page}.py").run()
     assert not app.exception
     assert not app.error
 
 
 def test_analyze_and_advanced_sections(app, tone):
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(tone))
     app.form_submit_button[0].click().run()
     assert not app.exception and not app.error
@@ -48,7 +48,7 @@ def test_analyze_and_advanced_sections(app, tone):
 
 
 def test_invalid_input_is_user_message(app, tmp_path):
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(tmp_path / "missing.wav"))
     app.form_submit_button[0].click().run()
     assert app.error and not app.exception
@@ -56,18 +56,18 @@ def test_invalid_input_is_user_message(app, tmp_path):
 
 
 def test_ui_scan_and_dashboard(app, tone):
-    app.switch_page("music_project/ui/library.py").run()
+    app.switch_page("wavebound/ui/library.py").run()
     app.text_input(key="library_folder").set_value(str(tone.parent))
     app.form_submit_button[0].click().run()
     assert not app.exception and not app.error
     assert app.success
-    app.switch_page("music_project/ui/home.py").run()
+    app.switch_page("wavebound/ui/home.py").run()
     assert not app.exception and not app.error
     assert app.metric[0].value == "1"
 
 
 def test_ui_compare(app, tone):
-    app.switch_page("music_project/ui/compare.py").run()
+    app.switch_page("wavebound/ui/compare.py").run()
     app.text_input(key="compare_a").set_value(str(tone))
     app.text_input(key="compare_b").set_value(str(tone))
     app.form_submit_button[0].click().run()
@@ -76,10 +76,10 @@ def test_ui_compare(app, tone):
 
 
 def test_choose_then_analyze_without_pasting_path(app, tone, monkeypatch):
-    from music_project.ui import file_picker
+    from wavebound.ui import file_picker
 
     monkeypatch.setattr(file_picker, "choose_file", lambda: str(tone))
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.button(key="choose_audio").click().run()
     assert app.text_input(key="analyzer_path").value == str(tone)
     app.form_submit_button[0].click().run()
@@ -94,18 +94,18 @@ def test_choose_then_analyze_without_pasting_path(app, tone, monkeypatch):
 
 
 def test_cancel_keeps_selected_file(app, tone, monkeypatch):
-    from music_project.ui import file_picker
+    from wavebound.ui import file_picker
 
     monkeypatch.setattr(file_picker, "choose_file", lambda: None)
     app.session_state.analyzer_path = str(tone)
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.button(key="choose_audio").click().run()
     assert app.text_input(key="analyzer_path").value == str(tone)
     assert not app.exception and not app.error
 
 
 def test_empty_file_selection_is_clear_error(app):
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.form_submit_button[0].click().run()
     assert app.error[0].value == "Сначала выберите файл для анализа."
     assert not app.exception
@@ -115,7 +115,7 @@ def test_dsd_diagnostics_and_full_mode(app, tmp_path):
     from dsd_fixtures import dsf
 
     path = dsf(tmp_path / "generated.dsf")
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(path))
     app.selectbox(key="dsd_mode").set_value("full")
     app.selectbox(key="dsd_rate").set_value(176400)
@@ -142,7 +142,7 @@ def test_optional_dsd_decoder_failure_keeps_metadata(app, tmp_path):
 
     path = dsf(tmp_path / "generated.dsf")
     app.session_state.settings = replace(app.session_state.settings, ffmpeg="not-installed")
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(path))
     app.form_submit_button[0].click().run()
     assert not app.exception
@@ -152,9 +152,9 @@ def test_optional_dsd_decoder_failure_keeps_metadata(app, tmp_path):
 
 
 def test_pcm_module_switches_keep_results_and_cache_ffts(app, tone, monkeypatch):
-    from music_project.ui import analysis_charts, shared
+    from wavebound.ui import analysis_charts, shared
 
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(tone))
     app.form_submit_button[0].click().run()
     original = app.session_state.analysis_result[1][0].to_dict()
@@ -178,7 +178,7 @@ def test_pcm_module_switches_keep_results_and_cache_ffts(app, tone, monkeypatch)
     monkeypatch.setattr(analysis_charts, "spectrum", spectrum)
     monkeypatch.setattr(analysis_charts, "spectrogram", spectrogram)
     monkeypatch.setattr(shared, "cached_analysis", forbidden)
-    monkeypatch.setattr("music_project.core.decoder.run", forbidden)
+    monkeypatch.setattr("wavebound.core.decoder.run", forbidden)
     for _ in range(2):
         app.segmented_control(key="analysis_module").set_value("measurements").run()
         app.toggle(key="spectrum_visible").set_value(True).run()
@@ -198,10 +198,10 @@ def test_dsd_modules_and_appendix_preserve_exact_data_without_redecode(app, tmp_
 
     from dsd_fixtures import dsf
 
-    from music_project.ui import shared
+    from wavebound.ui import shared
 
     path = dsf(tmp_path / "generated.dsf")
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(path))
     app.form_submit_button[0].click().run()
     original = app.session_state.analysis_result[1][0].to_dict()
@@ -210,8 +210,8 @@ def test_dsd_modules_and_appendix_preserve_exact_data_without_redecode(app, tmp_
         pytest.fail("DSD presentation must not decode or analyze again")
 
     monkeypatch.setattr(shared, "cached_analysis", forbidden)
-    monkeypatch.setattr("music_project.core.dsd_decoder.run", forbidden)
-    monkeypatch.setattr("music_project.core.dsd_spectrum.StreamingWelch.consume", forbidden)
+    monkeypatch.setattr("wavebound.core.dsd_decoder.run", forbidden)
+    monkeypatch.setattr("wavebound.core.dsd_spectrum.StreamingWelch.consume", forbidden)
     assert not app.code and not app.json and not app.dataframe
     for module in ("integrity", "measurements", "provenance", "dsd", "appendix"):
         app.segmented_control(key="analysis_module").set_value(module).run()
@@ -227,7 +227,7 @@ def test_dsd_modules_and_appendix_preserve_exact_data_without_redecode(app, tmp_
 
 def test_flac_new_modules(app, tone, tmp_path, encode):
     path = encode(tone, tmp_path / "fixture.flac")
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(path))
     app.form_submit_button[0].click().run()
     assert any("Кодек: FLAC" in c.value for c in app.caption)
@@ -240,7 +240,7 @@ def test_new_pcm_file_resets_dsd_navigation(app, tone, tmp_path):
     from dsd_fixtures import dsf
 
     path = dsf(tmp_path / "generated.dsf")
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(path))
     app.form_submit_button[0].click().run()
     app.segmented_control(key="analysis_module").set_value("dsd").run()
@@ -258,7 +258,7 @@ def test_dsf_selected_duration_and_secondary_estimate_in_appendix(app, tmp_path,
     from dsd_fixtures import dsf, dsf_metadata
 
     path = dsf_metadata(dsf(tmp_path / "generated.dsf"), padding_bytes=500000)
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(path))
     app.selectbox(key="dsd_mode").set_value(mode)
     app.form_submit_button[0].click().run()
@@ -292,7 +292,7 @@ def test_invalid_dsf_duration_is_not_replaced_by_estimate(app, tmp_path):
     data = bytearray(path.read_bytes())
     struct.pack_into("<Q", data, 12, len(data) + 100)
     path.write_bytes(data)
-    app.switch_page("music_project/ui/analyzer.py").run()
+    app.switch_page("wavebound/ui/analyzer.py").run()
     app.text_input(key="analyzer_path").set_value(str(path))
     app.form_submit_button[0].click().run()
     assert not app.exception and app.error

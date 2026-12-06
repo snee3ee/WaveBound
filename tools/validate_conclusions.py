@@ -16,14 +16,14 @@ from pathlib import Path
 
 import numpy as np
 
-from music_project.core.analysis import analyze
-from music_project.core.conclusion_models import ReferenceProfile
-from music_project.core.conclusions import build_conclusions
-from music_project.core.config import Settings
-from music_project.core.files import file_hash
-from music_project.core.pcm import loudness
-from music_project.core.probe import probe
-from music_project.core.technical_analysis import measure_technical
+from wavebound.core.analysis import analyze
+from wavebound.core.conclusion_models import ReferenceProfile
+from wavebound.core.conclusions import build_conclusions
+from wavebound.core.config import Settings
+from wavebound.core.files import file_hash
+from wavebound.core.pcm import loudness
+from wavebound.core.probe import probe
+from wavebound.core.technical_analysis import measure_technical
 
 
 def write_control(path, seconds, kind):

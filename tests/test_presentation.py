@@ -1,4 +1,4 @@
-from music_project.ui.presentation import (
+from wavebound.ui.presentation import (
     codec_text,
     container_text,
     duration_text,

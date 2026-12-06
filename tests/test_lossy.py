@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 from scipy import signal
 
-from music_project.core.analysis import analyze
-from music_project.core.lossy import LossyCollector, investigate_context
-from music_project.core.lossy_spectrum import band_measurements
+from wavebound.core.analysis import analyze
+from wavebound.core.lossy import LossyCollector, investigate_context
+from wavebound.core.lossy_spectrum import band_measurements
 
 
 def noise(rate, seconds=8, seed=91):
@@ -139,7 +139,7 @@ def test_actual_flac_integrity_and_lossy_are_independent(tmp_path, write_wav, en
     assert report["performed"] and report["historical_codec"] == "Unknown"
     assert any(c.conclusion_id == "origin.lossy-investigation" for c in result.conclusions)
     before = asdict(result.findings["lossy_source"])
-    from music_project.core.conclusions import build_conclusions
+    from wavebound.core.conclusions import build_conclusions
 
     result.findings["loudness"].measurements.update(integrated_lufs=-6.98, true_peak_dbtp=0.74)
     build_conclusions(result.info, result.scope, result.findings)

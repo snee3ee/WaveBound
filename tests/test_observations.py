@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from scipy import signal
 
-from music_project.core.pcm import peaks, quantization, spectral_findings
+from wavebound.core.pcm import peaks, quantization, spectral_findings
 
 
 def observations(finding):

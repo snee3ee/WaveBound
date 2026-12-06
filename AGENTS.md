@@ -1,9 +1,9 @@
 
-# Music Project — Agent Instructions
+# WaveBound — Agent Instructions
 
 ## Product
 
-Music Project is a local-first Audio Library Intelligence application.
+WaveBound is a local-first Audio Library Intelligence application.
 
 The goal is to build reliable tools for:
 - audio file analysis and verification;

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from scipy import signal
 
-from music_project.core.pcm import quantization, spectral_findings
+from wavebound.core.pcm import quantization, spectral_findings
 
 
 @pytest.mark.parametrize("decoy", ["unexcited", "upper-too-loud"])
@@ -17,7 +17,7 @@ def test_eligible_boundary_is_not_hidden_by_a_larger_ineligible_drop(
     # excitation criterion. It must not hide the evaluable 20 kHz boundary.
     p[(f >= 12800) & (f <= 13700)] = 1e-16 if decoy == "unexcited" else 1e-7
     p[(f >= 14300) & (f <= 15200)] = 1e-28 if decoy == "unexcited" else 1e-15
-    monkeypatch.setattr("music_project.core.pcm.spectrum", lambda c: (f, p))
+    monkeypatch.setattr("wavebound.core.pcm.spectrum", lambda c: (f, p))
     context = make_context(np.ones(96000 * 2))
     cutoff, _ = spectral_findings(context)
     assert cutoff.observations[0].status == "Detected"

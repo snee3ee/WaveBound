@@ -9,14 +9,14 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 
-from music_project import METHOD_VERSION, __version__
-from music_project.core.config import Settings
-from music_project.core.decoder import PCMContext
-from music_project.core.files import file_hash
-from music_project.core.lossy import bandwidth_observed, investigate_context
-from music_project.core.lossy_models import LOSSY_VERSION
-from music_project.core.probe import probe
-from music_project.core.subprocess_utils import backend_versions
+from wavebound import METHOD_VERSION, __version__
+from wavebound.core.config import Settings
+from wavebound.core.decoder import PCMContext
+from wavebound.core.files import file_hash
+from wavebound.core.lossy import bandwidth_observed, investigate_context
+from wavebound.core.lossy_models import LOSSY_VERSION
+from wavebound.core.probe import probe
+from wavebound.core.subprocess_utils import backend_versions
 from tools.lossy_dataset import (
     convert,
     encoder_capabilities,

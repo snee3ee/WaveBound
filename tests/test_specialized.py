@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from music_project.core.analysis import analyze
-from music_project.core.config import Settings
-from music_project.core.decoder import PCMContext
-from music_project.core.devices import DeviceProfile, compatibility
-from music_project.core.disc import inspect_iso, parse_cue, sacd_command
-from music_project.core.models import AudioError
-from music_project.core.probe import probe
+from wavebound.core.analysis import analyze
+from wavebound.core.config import Settings
+from wavebound.core.decoder import PCMContext
+from wavebound.core.devices import DeviceProfile, compatibility
+from wavebound.core.disc import inspect_iso, parse_cue, sacd_command
+from wavebound.core.models import AudioError
+from wavebound.core.probe import probe
 
 
 def test_cue_metadata_and_boundaries(tone, tmp_path):
@@ -126,14 +126,14 @@ def test_device_constraints(info):
 
 
 def test_real_sacd_integration():
-    from music_project.core.cue import track_source
-    from music_project.core.sacd import open_sacd
-    from music_project.core.sources import analyze_source
+    from wavebound.core.cue import track_source
+    from wavebound.core.sacd import open_sacd
+    from wavebound.core.sources import analyze_source
 
-    value = os.environ.get("MUSIC_PROJECT_SACD_FIXTURE")
+    value = os.environ.get("WAVEBOUND_SACD_FIXTURE")
     if not value:
         pytest.skip(
-            "No explicitly authorized MUSIC_PROJECT_SACD_FIXTURE; real ISO end-to-end not run"
+            "No explicitly authorized WAVEBOUND_SACD_FIXTURE; real ISO end-to-end not run"
         )
     settings = Settings(timeout=600, dsd_mode="full")
     catalog = open_sacd(Path(value), settings)

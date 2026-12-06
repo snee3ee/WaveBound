@@ -1,4 +1,4 @@
-# Music Project — implementation ledger
+# WaveBound — implementation ledger
 
 ## Lossy source investigation — 0.2.5.dev0 (2026-11-12)
 
@@ -322,7 +322,7 @@ and future SQLite schema preservation.
 sacd_extract and standalone fpcalc are missing. Real music, native DSD/DST recordings and
 real SACD fixtures are unavailable; none downloaded. Their absence does not prevent the
 implemented PCM/index/duplicate/compare/archive workflows. This is a runnable foundation,
-not completion of every phase or commercial Music Project v1.
+not completion of every phase or commercial WaveBound v1.
 
 ## UI correction verification — 2026-11-11
 

@@ -5,11 +5,11 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from music_project.core.compare import compare_pcm
-from music_project.core.library import Library
-from music_project.core.models import AudioError
-from music_project.core.pcm import quantization
-from music_project.core.subprocess_utils import run
+from wavebound.core.compare import compare_pcm
+from wavebound.core.library import Library
+from wavebound.core.models import AudioError
+from wavebound.core.pcm import quantization
+from wavebound.core.subprocess_utils import run
 
 
 def test_stereo_quantization_sampling_covers_both_channels(make_context):
@@ -74,7 +74,7 @@ def test_cancel_subprocess_without_stdout():
 
 
 def test_cache_parameter_and_source_identity(tone, settings, monkeypatch):
-    from music_project.ui import shared
+    from wavebound.ui import shared
 
     shared.clear_analysis_cache()
     calls = []
@@ -105,8 +105,8 @@ def test_cache_parameter_and_source_identity(tone, settings, monkeypatch):
 
 
 def test_malformed_loudness_is_optional(tone, settings, monkeypatch):
-    from music_project.core.analysis import analyze
-    from music_project.core.subprocess_utils import CommandResult
+    from wavebound.core.analysis import analyze
+    from wavebound.core.subprocess_utils import CommandResult
 
     real_run = run
 
@@ -117,8 +117,8 @@ def test_malformed_loudness_is_optional(tone, settings, monkeypatch):
             return CommandResult(b"", '{"input_i":"invalid", "input_tp":"0", "input_lra":"0"}')
         return real_run(command, **kwargs)
 
-    monkeypatch.setattr("music_project.core.pcm.run", controlled)
-    monkeypatch.setattr("music_project.core.technical_analysis.run", controlled)
+    monkeypatch.setattr("wavebound.core.pcm.run", controlled)
+    monkeypatch.setattr("wavebound.core.technical_analysis.run", controlled)
     result, context = analyze(tone, settings)
     assert context is not None
     assert result.findings["loudness"].status == "Unknown"

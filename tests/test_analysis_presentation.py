@@ -3,8 +3,8 @@ from dataclasses import replace
 
 import pytest
 
-from music_project.core.models import Analysis, Finding
-from music_project.ui.analysis_presentation import (
+from wavebound.core.models import Analysis, Finding
+from wavebound.ui.analysis_presentation import (
     CATEGORIES,
     available_modules,
     band_rows,

@@ -17,13 +17,13 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import butter, resample_poly, sosfilt
 
-from music_project.core.analysis import analyze
-from music_project.core.config import Settings
-from music_project.core.dsd import diagnose_dsd
-from music_project.core.files import file_hash
-from music_project.core.origin_reference import reference_prefix
-from music_project.core.probe import probe
-from music_project.core.subprocess_utils import backend_versions
+from wavebound.core.analysis import analyze
+from wavebound.core.config import Settings
+from wavebound.core.dsd import diagnose_dsd
+from wavebound.core.files import file_hash
+from wavebound.core.origin_reference import reference_prefix
+from wavebound.core.probe import probe
+from wavebound.core.subprocess_utils import backend_versions
 
 
 def write_pdm(path, pcm, source_rate, native_rate=2822400, dither=False):

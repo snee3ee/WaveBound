@@ -8,8 +8,8 @@ import numpy as np
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from music_project.core.models import Analysis, Finding
-from music_project.ui.result_summary import integrity_view, number_text, scope_label
+from wavebound.core.models import Analysis, Finding
+from wavebound.ui.result_summary import integrity_view, number_text, scope_label
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -59,11 +59,11 @@ def test_disjoint_and_unknown_scopes_are_not_full_files():
 
 
 def app_for(path, tmp_path, monkeypatch):
-    monkeypatch.setenv("MUSIC_PROJECT_DB", str(tmp_path / "clarity.sqlite3"))
+    monkeypatch.setenv("WAVEBOUND_DB", str(tmp_path / "clarity.sqlite3"))
     app = (
         AppTest.from_file(str(PROJECT / "app.py"), default_timeout=45)
         .run()
-        .switch_page("music_project/ui/analyzer.py")
+        .switch_page("wavebound/ui/analyzer.py")
         .run()
     )
     app.text_input(key="analyzer_path").set_value(str(path))

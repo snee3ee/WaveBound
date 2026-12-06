@@ -105,7 +105,7 @@ paths and tags are not copied into this tracked report.
 ## Executed automated checks
 
 - Relevant baseline before restructuring: **66 passed, 1 skipped**, 12.51 s.
-- Full regression with the explicitly supplied `MUSIC_PROJECT_DSD_FIXTURE`:
+- Full regression with the explicitly supplied `WAVEBOUND_DSD_FIXTURE`:
   **196 passed, 0 failed, 1 skipped**, 35.90 s; 197 collected. The real DSD256 test
   passed. The sole skip is the existing unavailable real SACD fixture/backend test.
 - Final focused verification after appendix presentation changes: **28 passed**,
@@ -132,9 +132,9 @@ benchmark or throughput guarantee. Large decoded audio is not newly retained for
 Repeat from the project root:
 
 ```powershell
-$env:MUSIC_PROJECT_DSD_FIXTURE = 'E:\your-explicit-folder\02. The Pink Panther DSD 256fs - 2ch.dsf'
+$env:WAVEBOUND_DSD_FIXTURE = 'E:\your-explicit-folder\02. The Pink Panther DSD 256fs - 2ch.dsf'
 .venv\Scripts\python.exe -m pytest -q
-Remove-Item Env:MUSIC_PROJECT_DSD_FIXTURE
+Remove-Item Env:WAVEBOUND_DSD_FIXTURE
 .venv\Scripts\python.exe -m ruff check .
 .venv\Scripts\python.exe -m ruff format --check .
 .venv\Scripts\python.exe -m streamlit run app.py

@@ -134,7 +134,7 @@ No subjective usability score is substituted for it.
 
 ## Final automated checks
 
-Full suite with `MUSIC_PROJECT_DSD_FIXTURE` pointing to the supplied repository DSF:
+Full suite with `WAVEBOUND_DSD_FIXTURE` pointing to the supplied repository DSF:
 **261 passed, 1 skipped** in86.52 s in the final run, including legacy-diagnostic cross-references.
 The only skip is real SACD integration: no image or sacd_extract backend. Real DSF
 integration ran, not skipped. Full results include PCM/FLAC, Unicode paths, library,

@@ -7,7 +7,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 def test_album_selection_track_analysis_and_cached_view(tone, tmp_path, monkeypatch):
-    monkeypatch.setenv("MUSIC_PROJECT_DB", str(tmp_path / "source-ui.sqlite3"))
+    monkeypatch.setenv("WAVEBOUND_DB", str(tmp_path / "source-ui.sqlite3"))
     cue = tmp_path / "Album.cue"
     cue.write_text(
         f'TITLE "Album"\nFILE "{tone.name}" WAVE\nTRACK 01 AUDIO\nTITLE "First"\nINDEX 01 00:00:00\nTRACK 02 AUDIO\nTITLE "Second"\nINDEX 01 00:01:00\n',
@@ -16,7 +16,7 @@ def test_album_selection_track_analysis_and_cached_view(tone, tmp_path, monkeypa
     app = (
         AppTest.from_file(str(PROJECT / "app.py"), default_timeout=45)
         .run()
-        .switch_page("music_project/ui/analyzer.py")
+        .switch_page("wavebound/ui/analyzer.py")
         .run()
     )
     app.text_input(key="analyzer_path").set_value(str(cue))
@@ -57,12 +57,12 @@ def test_iso_backend_error_is_actionable_and_no_fake_tracks(tmp_path, monkeypatc
 
     from test_sources import make_iso
 
-    monkeypatch.setenv("MUSIC_PROJECT_DB", str(tmp_path / "missing-ui.sqlite3"))
+    monkeypatch.setenv("WAVEBOUND_DB", str(tmp_path / "missing-ui.sqlite3"))
     iso = make_iso(tmp_path / "synthetic.iso")
     app = (
         AppTest.from_file(str(PROJECT / "app.py"), default_timeout=45)
         .run()
-        .switch_page("music_project/ui/analyzer.py")
+        .switch_page("wavebound/ui/analyzer.py")
         .run()
     )
     app.session_state.settings = replace(

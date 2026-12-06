@@ -3,11 +3,11 @@ import json
 import numpy as np
 import pytest
 
-from music_project.core import pcm
-from music_project.core.pcm import loudness
-from music_project.core.probe import probe
-from music_project.core.subprocess_utils import CommandResult
-from music_project.ui.presentation import measurement_rows
+from wavebound.core import pcm
+from wavebound.core.pcm import loudness
+from wavebound.core.probe import probe
+from wavebound.core.subprocess_utils import CommandResult
+from wavebound.ui.presentation import measurement_rows
 
 
 @pytest.mark.parametrize("case", ["over", "under", "silence"])

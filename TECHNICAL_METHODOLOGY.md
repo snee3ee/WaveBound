@@ -232,7 +232,7 @@ forensic-status audits are pending. Nothing edits tags.
 
 ## Integrity manifests
 
-Schema music-project-sha256-v1: relative POSIX path, size, SHA-256, version/time metadata.
+Schema wavebound-sha256-v1: relative POSIX path, size, SHA-256, version/time metadata.
 All regular files, including covers and CUE, are included; symlinks/junctions are skipped.
 Reject parent traversal, drive/UNC/absolute paths, alternate streams, NUL, duplicates and
 resolutions outside selected root. Windows casefold is used. No manifest signature or

@@ -9,11 +9,11 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def everyday(tmp_path, monkeypatch):
-    monkeypatch.setenv("MUSIC_PROJECT_DB", str(tmp_path / "origin-ui.sqlite3"))
+    monkeypatch.setenv("WAVEBOUND_DB", str(tmp_path / "origin-ui.sqlite3"))
     return (
         AppTest.from_file(str(PROJECT / "app.py"), default_timeout=45)
         .run()
-        .switch_page("music_project/ui/analyzer.py")
+        .switch_page("wavebound/ui/analyzer.py")
         .run()
     )
 
@@ -38,7 +38,7 @@ def test_everyday_is_default_and_mode_changes_preserve_results_without_analysis(
     def forbidden(*args, **kwargs):
         pytest.fail("Presentation switch must not run analysis or decoding")
 
-    monkeypatch.setattr("music_project.ui.shared.analyze", forbidden)
+    monkeypatch.setattr("wavebound.ui.shared.analyze", forbidden)
     monkeypatch.setattr("subprocess.Popen", forbidden)
     everyday.segmented_control(key="analysis_view").set_value("expert").run()
     assert not everyday.exception

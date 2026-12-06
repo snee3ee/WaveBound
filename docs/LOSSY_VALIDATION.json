@@ -83,7 +83,7 @@
       "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
       "ffprobe": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
       "fpcalc": "Backend unavailable: fpcalc (fpcalc)",
-      "sacd_extract": "Available: C:\\Users\\kalos\\Documents\\music-project-v1\\data\\backends\\sacd_extract-0.3.9.3-107\\sacd_extract.exe; version unverified"
+      "sacd_extract": "Available: C:\\Users\\kalos\\Documents\\wavebound-v1\\data\\backends\\sacd_extract-0.3.9.3-107\\sacd_extract.exe; version unverified"
     },
     "skipped": [],
     "classification_counts": {
@@ -12303,52 +12303,52 @@
   },
   "unchanged_protected_sources": [
     {
-      "path": "music_project/core/dsd_decoder.py",
+      "path": "wavebound/core/dsd_decoder.py",
       "sha256": "ba0daa3675d589cd243d1cb58b2a4b42f395d51b9b4d0f46640f5251f1047a4c",
       "unchanged_against_prior_record": true
     },
     {
-      "path": "music_project/core/duration.py",
+      "path": "wavebound/core/duration.py",
       "sha256": "2f729d92b8923ea92509a0d499a7a3209b704ec1fec56b2f3b9a6ff131f356b3",
       "unchanged_against_prior_record": true
     },
     {
-      "path": "music_project/core/source_models.py",
+      "path": "wavebound/core/source_models.py",
       "sha256": "702d6f15eb6eb0b2e4ffc8974d91e04c4622e59e684221370a5c9c0c4f964b20",
       "unchanged_against_prior_record": true
     },
     {
-      "path": "music_project/core/sources.py",
+      "path": "wavebound/core/sources.py",
       "sha256": "678110d876bc3df12b76e8f23326774afcc931cf17794e0215aececf510e1616",
       "unchanged_against_prior_record": true
     },
     {
-      "path": "music_project/core/cue.py",
+      "path": "wavebound/core/cue.py",
       "sha256": "9bcc8936f11524f6c105f83d7ddc9305c09181c5e622a8ed4d4023717277f15b",
       "unchanged_against_prior_record": true
     },
     {
-      "path": "music_project/core/sacd.py",
+      "path": "wavebound/core/sacd.py",
       "sha256": "7a2fcb8d6c44abcac0070420faf63a551c16eac4da67302e98beddc90327e50e",
       "unchanged_against_prior_record": true
     },
     {
-      "path": "music_project/ui/library.py",
+      "path": "wavebound/ui/library.py",
       "sha256": "ab44e44e225aa8a09a11913115970a85248fe869f20062bfca5606830212315d",
       "unchanged_against_prior_record": true
     },
     {
-      "path": "music_project/ui/compare.py",
+      "path": "wavebound/ui/compare.py",
       "sha256": "275d5992a00b11cb5406a2f655a9107bf5c417a5a0f89471c285a3dd6ad347b1",
       "unchanged_against_prior_record": true
     },
     {
-      "path": "music_project/ui/duplicates.py",
+      "path": "wavebound/ui/duplicates.py",
       "sha256": "469a52aaba89c9b4a0b2b0caa89524637cce142f7398e4cdf114bb116f55b47b",
       "unchanged_against_prior_record": true
     },
     {
-      "path": "music_project/ui/archive.py",
+      "path": "wavebound/ui/archive.py",
       "sha256": "cb3cdd178dc4929a83d0223cbcc35fafcfb142ce0fdcf7d1e3b8c821fa35a8bf",
       "unchanged_against_prior_record": true
     },

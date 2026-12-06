@@ -74,8 +74,8 @@ all generated outputs below are ignored under `data/`. No command uploads or com
 
 ```powershell
 # Current full regression, including the explicitly authorized real fixtures.
-$env:MUSIC_PROJECT_DSD_FIXTURE = (Resolve-Path -LiteralPath 'test_audio/02. The Pink Panther DSD 256fs - 2ch.dsf').Path
-$env:MUSIC_PROJECT_SACD_FIXTURE = 'E:\Music (Hi-Res)\Steely Dan\Aja.iso'
+$env:WAVEBOUND_DSD_FIXTURE = (Resolve-Path -LiteralPath 'test_audio/02. The Pink Panther DSD 256fs - 2ch.dsf').Path
+$env:WAVEBOUND_SACD_FIXTURE = 'E:\Music (Hi-Res)\Steely Dan\Aja.iso'
 .venv/Scripts/python.exe -m pytest -q --junitxml=data/v1-validation/pytest-final.xml
 
 # Independent controls only, without private audio.
@@ -90,9 +90,9 @@ $env:MUSIC_PROJECT_SACD_FIXTURE = 'E:\Music (Hi-Res)\Steely Dan\Aja.iso'
 # Generated metering/streaming observations, not a collection-scale benchmark.
 .venv/Scripts/python.exe tools/validate_conclusions.py --durations 20 240 --output data/v1-validation/pcm
 
-.venv/Scripts/python.exe -m ruff check music_project tests tools
-.venv/Scripts/python.exe -m ruff format --check music_project tests tools
-.venv/Scripts/python.exe -m compileall -q music_project tests tools
+.venv/Scripts/python.exe -m ruff check wavebound tests tools
+.venv/Scripts/python.exe -m ruff format --check wavebound tests tools
+.venv/Scripts/python.exe -m compileall -q wavebound tests tools
 ```
 
 In the application, select a DSF/DFF under Analyze File and choose Quick or Full.

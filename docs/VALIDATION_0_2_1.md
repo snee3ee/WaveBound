@@ -10,11 +10,11 @@ This is an explicitly documented extension of 0.2, retaining the 0.3/0.4 roadmap
   No tests were removed. Existing DSD metadata-routing tests now also require integrity
   results, while retaining their metadata and native-PCM exclusion assertions.
 - Ruff check: all checks passed. Final Ruff format check: 65 Python files already formatted.
-- `compileall -q music_project app.py tools tests` completed successfully.
+- `compileall -q wavebound app.py tools tests` completed successfully.
 - `pip check`: no broken requirements. No type checker is configured or claimed.
 - Editable 0.2.1 install with `--no-deps --no-build-isolation` succeeded. A pre-existing
   root egg-info 0.2.0 shadowed the new dist-info; regenerated using setuptools egg_info.
-  Both `music_project.__version__` and `importlib.metadata.version` now return 0.2.1.
+  Both `wavebound.__version__` and `importlib.metadata.version` now return 0.2.1.
 - Actual Streamlit server on a temporary loopback port: `/` and `/_stcore/health`
   both HTTP 200. The test-owned server was terminated afterward. No visual browser
   inspection was performed.
@@ -29,7 +29,7 @@ Exact repeatable checks from the repository root:
 .venv\Scripts\python.exe -m pytest -q
 .venv\Scripts\python.exe -m ruff check .
 .venv\Scripts\python.exe -m ruff format --check .
-.venv\Scripts\python.exe -m compileall -q music_project app.py tools tests
+.venv\Scripts\python.exe -m compileall -q wavebound app.py tools tests
 .venv\Scripts\python.exe -m pip check
 ```
 
@@ -52,7 +52,7 @@ signals, unsupported bands and disjoint-window controls. No provenance accuracy 
 
 Skipped tests:
 
-1. Real DSD256 recording: no user-supplied fixture. Set `MUSIC_PROJECT_DSD_FIXTURE`
+1. Real DSD256 recording: no user-supplied fixture. Set `WAVEBOUND_DSD_FIXTURE`
    explicitly to run the opt-in full-decode test. The Pink Panther file was not located,
    searched for, copied or analyzed.
 2. Real SACD integration: no real SACD fixture or validated sacd_extract backend.
@@ -110,5 +110,5 @@ before/after percentage comparison or large-library performance claim is availab
   validation or commercial packaging/licensing audit. Existing v1.0 roadmap remains.
 
 Launch locally: `.venv\Scripts\python.exe -m streamlit run app.py`, or
-`Music_Project.bat`, then http://127.0.0.1:8501. Exact real-DSD256 steps are in
+`WaveBound.bat`, then http://127.0.0.1:8501. Exact real-DSD256 steps are in
 [README](../README.md#проверка-реального-dsd256). Original audio remains read-only.

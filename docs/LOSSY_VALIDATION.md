@@ -15,13 +15,13 @@ Application0.2.5.dev0; general method2026.11-v9; lossy-investigation-2026.11-v1.
 | `core/origin_features.py` | Reuse existing boundary mathematics with optional candidates/rule parameters; original defaults unchanged |
 | `core/technical_analysis.py`, `core/analysis.py` | Consume existing native float64 decode; no extra decoder. DSD explicitly Not evaluated; failed technical pass may reuse existing prefix |
 | `core/conclusion_lossy.py`, `core/conclusions.py` | Scoped formal conclusion from saved investigation; no loudness/integrity/upsampling inputs |
-| `music_project/__init__.py` | General methodv9 invalidates stale cached/index results; application version unchanged |
+| `wavebound/__init__.py` | General methodv9 invalidates stale cached/index results; application version unchanged |
 | `ui/lossy.py`, `ui/origin.py` | Existing Normal/Expert Origin view; per-band/candidate/channel/window/method evidence. Inapplicable older sample-rate hypotheses remain exported and are not shown as six identical rows |
 | `tests/test_lossy.py`, `tests/test_lossy_ui.py` |26new measurement, actual encoder, scope, temporal, deterministic, abstention, identity and UI/export tests |
 | `tests/test_results_first_ui.py` | Update hierarchy assertion: new meaningful PCM investigation replaces inapplicable generic source-rate summary |
 | `tools/lossy_dataset.py`, `tools/validate_lossy.py` | Deterministic original controls, actual local encoders, A/B/C/D matrix and exploratory metric feasibility |
 
-Paths in the table are relative to `music_project/` for core/ui files. README, technical
+Paths in the table are relative to `wavebound/` for core/ui files. README, technical
 methods, supported-format scope, development/progress ledgers and these reports are
 updated. Other UI pages, source-file decoders, FLAC digest math, bit-depth analysis,
 DSD conversion filters, existing Origin hypothesis rules, loudness and True Peak
@@ -188,11 +188,11 @@ not decoder outcomes. Only owned validation server/browser processes were closed
 .venv/Scripts/python.exe -m pytest -q tests/test_lossy.py tests/test_lossy_ui.py
 
 # Full regressions; enable real fixtures only if currently accessible and authorized.
-$env:MUSIC_PROJECT_DSD_FIXTURE = (Resolve-Path -LiteralPath 'test_audio/02. The Pink Panther DSD 256fs - 2ch.dsf').Path
-Remove-Item Env:MUSIC_PROJECT_SACD_FIXTURE -ErrorAction SilentlyContinue
+$env:WAVEBOUND_DSD_FIXTURE = (Resolve-Path -LiteralPath 'test_audio/02. The Pink Panther DSD 256fs - 2ch.dsf').Path
+Remove-Item Env:WAVEBOUND_SACD_FIXTURE -ErrorAction SilentlyContinue
 .venv/Scripts/python.exe -m pytest -q
-.venv/Scripts/python.exe -m ruff check music_project tests tools
-.venv/Scripts/python.exe -m ruff format --check music_project tests tools
+.venv/Scripts/python.exe -m ruff check wavebound tests tools
+.venv/Scripts/python.exe -m ruff format --check wavebound tests tools
 ```
 
 Start with the existing launcher. Analyze File→select the authorized FLAC→Analyze.

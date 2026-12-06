@@ -5,14 +5,14 @@ import numpy as np
 import pytest
 from scipy.signal import resample_poly
 
-from music_project.core.analysis import analyze
-from music_project.core.conclusion_models import MeasurementScope, ReferenceProfile
-from music_project.core.conclusions import build_conclusions
-from music_project.core.models import Finding
-from music_project.core.pcm import loudness
-from music_project.core.peak_measurements import PeakMeasurements
-from music_project.core.probe import probe
-from music_project.core.technical_analysis import measure_technical
+from wavebound.core.analysis import analyze
+from wavebound.core.conclusion_models import MeasurementScope, ReferenceProfile
+from wavebound.core.conclusions import build_conclusions
+from wavebound.core.models import Finding
+from wavebound.core.pcm import loudness
+from wavebound.core.peak_measurements import PeakMeasurements
+from wavebound.core.probe import probe
+from wavebound.core.technical_analysis import measure_technical
 
 
 def tone_samples(rate, seconds=1, frequency=1000, amplitude=0.25, phase=0):
@@ -214,8 +214,8 @@ def test_conclusion_measurement_references_resolve_against_actual_result(tone, s
 def test_stderr_callback_failure_and_bounded_tail():
     import sys
 
-    from music_project.core.models import AudioError
-    from music_project.core.subprocess_utils import run
+    from wavebound.core.models import AudioError
+    from wavebound.core.subprocess_utils import run
 
     received = []
     result = run(
@@ -312,7 +312,7 @@ def test_actual_32bit_pcm_stream_preserves_low_bits(tmp_path, settings, monkeypa
     import hashlib
     import wave
 
-    from music_project.core.flac_integrity import FlacMD5
+    from wavebound.core.flac_integrity import FlacMD5
 
     integers = np.random.default_rng(42).integers(-(2**31), 2**31, size=(48000, 2), dtype=np.int32)
     raw = integers.astype("<i4").tobytes()

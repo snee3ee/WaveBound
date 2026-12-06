@@ -6,12 +6,12 @@ import pytest
 from dsd_fixtures import dff, dsf, dsf_metadata
 from mutagen.dsf import DSF
 
-from music_project.core.analysis import analyze
-from music_project.core.dsd_container import DSDContainer, inspect_dsd
-from music_project.core.duration import select_dsd_duration, with_duration
-from music_project.core.library import Library
-from music_project.core.models import AudioInfo
-from music_project.core.probe import probe
+from wavebound.core.analysis import analyze
+from wavebound.core.dsd_container import DSDContainer, inspect_dsd
+from wavebound.core.duration import select_dsd_duration, with_duration
+from wavebound.core.library import Library
+from wavebound.core.models import AudioInfo
+from wavebound.core.probe import probe
 
 
 @pytest.mark.parametrize("padding", [0, 100000, 500000])

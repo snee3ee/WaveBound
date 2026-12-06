@@ -10,16 +10,16 @@ import numpy as np
 import pytest
 from dsd_fixtures import dff, dsf
 
-from music_project.core.config import Settings
-from music_project.core.cue import cue_frames, open_cue, parse_cue, resolve_reference, track_source
-from music_project.core.dsd_container import inspect_dsd
-from music_project.core.dsd_native import native_blocks
-from music_project.core.files import file_hash
-from music_project.core.models import AudioError
-from music_project.core.probe import probe
-from music_project.core.sacd import backend_capabilities, iso_structure, open_sacd, parse_listing
-from music_project.core.source_extract import prepare_cue_track
-from music_project.core.sources import analyze_source
+from wavebound.core.config import Settings
+from wavebound.core.cue import cue_frames, open_cue, parse_cue, resolve_reference, track_source
+from wavebound.core.dsd_container import inspect_dsd
+from wavebound.core.dsd_native import native_blocks
+from wavebound.core.files import file_hash
+from wavebound.core.models import AudioError
+from wavebound.core.probe import probe
+from wavebound.core.sacd import backend_capabilities, iso_structure, open_sacd, parse_listing
+from wavebound.core.source_extract import prepare_cue_track
+from wavebound.core.sources import analyze_source
 
 
 def cue_file(folder, names, indexes=None, encoding="utf-8"):
@@ -195,7 +195,7 @@ def test_changed_reference_and_cleanup_on_engine_failure(tone, tmp_path, setting
         assert Path(path).exists()
         raise AudioError("deliberate decoder failure")
 
-    monkeypatch.setattr("music_project.core.analysis.analyze", fail)
+    monkeypatch.setattr("wavebound.core.analysis.analyze", fail)
     with pytest.raises(AudioError, match="deliberate"):
         analyze_source(source, settings)
     assert observed and not observed[0].parent.exists()
@@ -240,12 +240,12 @@ def test_sacd_structure_and_mocked_enumeration(
 ):
     iso = make_iso(tmp_path / "generated.iso", channels, encoding)
     monkeypatch.setattr(
-        "music_project.core.sacd.backend_capabilities", lambda s: {"executable": "mock-protocol"}
+        "wavebound.core.sacd.backend_capabilities", lambda s: {"executable": "mock-protocol"}
     )
-    from music_project.core.subprocess_utils import CommandResult
+    from wavebound.core.subprocess_utils import CommandResult
 
     monkeypatch.setattr(
-        "music_project.core.sacd.run", lambda *a, **k: CommandResult(listing(channels).encode(), "")
+        "wavebound.core.sacd.run", lambda *a, **k: CommandResult(listing(channels).encode(), "")
     )
     c = open_sacd(iso, settings)
     assert c["areas"][0]["encoding"] == expected and c["areas"][0]["channels"] == channels
@@ -281,13 +281,13 @@ def test_listing_rejects_partial_or_malformed_times():
 
 
 def test_logical_cache_tracks_and_fingerprints(tone, tmp_path, settings, monkeypatch):
-    from music_project.ui.shared import cached_analysis, clear_analysis_cache
+    from wavebound.ui.shared import cached_analysis, clear_analysis_cache
 
     c = open_cue(cue_file(tmp_path, [tone.name], ["00:00:00", "00:01:00"]), settings)
     sources = [track_source(t) for t in c["tracks"]]
     calls = []
     monkeypatch.setattr(
-        "music_project.ui.shared.analyze_source",
+        "wavebound.ui.shared.analyze_source",
         lambda s, *a, **k: calls.append(s.track) or ("mock-result", None),
     )
     clear_analysis_cache()
@@ -346,8 +346,8 @@ def test_native_cancel_and_temporary_budget(tmp_path, settings):
 def test_sacd_extraction_failure_cleans_only_owned_temporary_files(
     tmp_path, settings, monkeypatch, failure
 ):
-    from music_project.core.source_models import AudioSource, fingerprints
-    from music_project.core.subprocess_utils import CommandResult
+    from wavebound.core.source_models import AudioSource, fingerprints
+    from wavebound.core.subprocess_utils import CommandResult
 
     iso = make_iso(tmp_path / "synthetic.iso")
     source = AudioSource(
@@ -361,11 +361,11 @@ def test_sacd_extraction_failure_cleans_only_owned_temporary_files(
         "tracks": [{"source": source.to_dict()}],
     }
     monkeypatch.setattr(
-        "music_project.core.sacd.open_sacd",
+        "wavebound.core.sacd.open_sacd",
         lambda *a: {"areas": [area], "backend_version": "mocked-protocol"},
     )
     monkeypatch.setattr(
-        "music_project.core.sacd.backend_capabilities",
+        "wavebound.core.sacd.backend_capabilities",
         lambda *a: {"executable": "mock", "output_option": "-y"},
     )
     folders = []
@@ -380,7 +380,7 @@ def test_sacd_extraction_failure_cleans_only_owned_temporary_files(
             (folder / "two.dsf").write_bytes(b"invalid DSF")
         return CommandResult(b"", "")
 
-    monkeypatch.setattr("music_project.core.sacd.run", fail)
+    monkeypatch.setattr("wavebound.core.sacd.run", fail)
     with pytest.raises(AudioError):
         analyze_source(source, settings)
     assert folders and not folders[0].exists()

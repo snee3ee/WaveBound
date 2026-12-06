@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy import signal
 
-from music_project.core.compare import compare_pcm
+from wavebound.core.compare import compare_pcm
 
 
 @pytest.mark.parametrize("case", ["identity", "gain", "polarity", "offset", "eq", "clipped"])

@@ -14,12 +14,12 @@
 - `.venv/Scripts/python.exe -X utf8 -m ruff check .`: успешно.
 - `.venv/Scripts/python.exe -X utf8 -m ruff format --check .`: успешно.
   Финальная проверка: 52 Python-файла отформатированы.
-- `.venv/Scripts/python.exe -X utf8 -m compileall -q music_project app.py`: успешно.
+- `.venv/Scripts/python.exe -X utf8 -m compileall -q wavebound app.py`: успешно.
 - `.venv/Scripts/python.exe -m pip check`: No broken requirements found.
-- Editable-переустановка через --no-deps --no-build-isolation: music-project 0.2.0.
+- Editable-переустановка через --no-deps --no-build-isolation: wavebound 0.2.0.
   Обнаруженная устаревшая локальная egg-info обновлена командой setuptools egg_info;
-  `music_project.__version__` и `importlib.metadata.version` обе возвращают 0.2.0.
-- Music_Project.bat повторно запущен, сервер слушает 127.0.0.1:8501.
+  `wavebound.__version__` и `importlib.metadata.version` обе возвращают 0.2.0.
+- WaveBound.bat повторно запущен, сервер слушает 127.0.0.1:8501.
   Главная страница и /_stcore/health вернули HTTP 200, health body: `ok`.
 
 ## Контроли признаков

@@ -5,9 +5,9 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from music_project.core.config import Settings
-from music_project.core.models import AudioInfo
-from music_project.core.subprocess_utils import run
+from wavebound.core.config import Settings
+from wavebound.core.models import AudioInfo
+from wavebound.core.subprocess_utils import run
 
 
 @pytest.fixture(scope="session")
@@ -87,7 +87,7 @@ def info():
 
 @pytest.fixture
 def make_context(info):
-    from music_project.core.decoder import PCMContext
+    from wavebound.core.decoder import PCMContext
 
     def make(samples, rate=96000, **changes):
         x = np.asarray(samples, dtype=np.float64)

@@ -10,7 +10,7 @@ from tools.lossy_dataset import negative, original, write_pcm
 
 
 def test_normal_expert_lossy_evidence_and_export_use_same_saved_facts(tmp_path, monkeypatch):
-    monkeypatch.setenv("MUSIC_PROJECT_DB", str(tmp_path / "index.sqlite3"))
+    monkeypatch.setenv("WAVEBOUND_DB", str(tmp_path / "index.sqlite3"))
     path = write_pcm(
         tmp_path / "filtered.wav",
         negative(original(44100, seconds=4), 44100, "band-limited"),
@@ -20,7 +20,7 @@ def test_normal_expert_lossy_evidence_and_export_use_same_saved_facts(tmp_path, 
     app = (
         AppTest.from_file(str(project / "app.py"), default_timeout=60)
         .run()
-        .switch_page("music_project/ui/analyzer.py")
+        .switch_page("wavebound/ui/analyzer.py")
         .run()
     )
     app.text_input(key="analyzer_path").set_value(str(path))

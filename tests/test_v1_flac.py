@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 from flac_fixtures import verbatim_flac
 
-from music_project.core.decoder import PCMContext
-from music_project.core.probe import probe
-from music_project.core.technical_analysis import measure_technical
+from wavebound.core.decoder import PCMContext
+from wavebound.core.probe import probe
+from wavebound.core.technical_analysis import measure_technical
 
 
 @pytest.mark.parametrize("bits", [8, 16, 24, 32])

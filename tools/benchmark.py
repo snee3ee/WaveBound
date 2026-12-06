@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from music_project.core.library import Library
+from wavebound.core.library import Library
 
 project = Path(__file__).resolve().parents[1]
 data = project / "data"

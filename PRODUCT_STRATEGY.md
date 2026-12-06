@@ -1,6 +1,6 @@
 # Product strategy
 
-Music Project is a local-first Audio Library Intelligence application. Its recurring value
+WaveBound is a local-first Audio Library Intelligence application. Its recurring value
 is maintaining a trustworthy inventory: incremental audits after additions, byte/PCM duplicate
 inspection, device constraint checks, backup/transfer verification and objective release comparison.
 The product does not assign subjective sound scores or certify signal provenance.

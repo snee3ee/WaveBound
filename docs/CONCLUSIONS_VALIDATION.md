@@ -59,7 +59,7 @@ and rendered-browser checks ran after that correction.
 Executed regression command:
 
 ```powershell
-$env:MUSIC_PROJECT_DSD_FIXTURE = (Resolve-Path -LiteralPath 'test_audio/02. The Pink Panther DSD 256fs - 2ch.dsf').Path
+$env:WAVEBOUND_DSD_FIXTURE = (Resolve-Path -LiteralPath 'test_audio/02. The Pink Panther DSD 256fs - 2ch.dsf').Path
 .venv/Scripts/python.exe -m pytest -q
 ```
 

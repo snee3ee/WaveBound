@@ -18,9 +18,9 @@ from ctypes import wintypes
 from pathlib import Path
 from unittest.mock import patch
 
-from music_project.core.config import Settings
-from music_project.core.subprocess_utils import backend_versions
-from music_project.ui.shared import cached_analysis, clear_analysis_cache
+from wavebound.core.config import Settings
+from wavebound.core.subprocess_utils import backend_versions
+from wavebound.ui.shared import cached_analysis, clear_analysis_cache
 
 
 class Counters(ctypes.Structure):

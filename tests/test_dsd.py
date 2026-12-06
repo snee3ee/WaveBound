@@ -8,14 +8,14 @@ import pytest
 from dsd_fixtures import dff, dsf
 from scipy.signal import welch
 
-from music_project.core.analysis import analyze
-from music_project.core.dsd import diagnose_dsd
-from music_project.core.dsd_container import inspect_dsd
-from music_project.core.dsd_decoder import convert_window, quick_windows
-from music_project.core.dsd_spectrum import StreamingWelch
-from music_project.core.models import AudioError, AudioInfo
-from music_project.core.probe import probe
-from music_project.core.subprocess_utils import CommandResult
+from wavebound.core.analysis import analyze
+from wavebound.core.dsd import diagnose_dsd
+from wavebound.core.dsd_container import inspect_dsd
+from wavebound.core.dsd_decoder import convert_window, quick_windows
+from wavebound.core.dsd_spectrum import StreamingWelch
+from wavebound.core.models import AudioError, AudioInfo
+from wavebound.core.probe import probe
+from wavebound.core.subprocess_utils import CommandResult
 
 
 def container_info(path, rate=11289600, codec="dsd_lsbf_planar", channels=2):
@@ -83,7 +83,7 @@ def test_actual_backend_rejects_invalid_input(tmp_path, settings):
 
 
 def test_warning_retained_on_fatal_decoder_error(tmp_path, settings, monkeypatch):
-    from music_project.core.models import DecoderError
+    from wavebound.core.models import DecoderError
 
     path = dsf(tmp_path / "generated.dsf")
 
@@ -92,7 +92,7 @@ def test_warning_retained_on_fatal_decoder_error(tmp_path, settings, monkeypatch
             "fatal decoder failure", "[warning] decoder warning\n[error] fatal failure"
         )
 
-    monkeypatch.setattr("music_project.core.dsd_decoder.run", fail)
+    monkeypatch.setattr("wavebound.core.dsd_decoder.run", fail)
     result = convert_window(container_info(path), settings, 0, None, lambda x: None)
     assert result.status == "Failed"
     assert result.warnings == ["[warning] decoder warning"]
@@ -226,7 +226,7 @@ def test_controlled_conversion_failures(tmp_path, settings, monkeypatch, failure
             kwargs["consume"](data[i : i + 19])
         return CommandResult(b"", "a non-fatal warning")
 
-    monkeypatch.setattr("music_project.core.dsd_decoder.run", fake_run)
+    monkeypatch.setattr("wavebound.core.dsd_decoder.run", fake_run)
     attempt = convert_window(container_info(path), settings, 0, 1, lambda x: None)
     assert attempt.status == "Failed" and attempt.fatal_error
 
@@ -240,7 +240,7 @@ def test_output_header_chunked_and_warnings(tmp_path, settings, monkeypatch):
             kwargs["consume"](data[i : i + 7])
         return CommandResult(b"", "warning only")
 
-    monkeypatch.setattr("music_project.core.dsd_decoder.run", fake_run)
+    monkeypatch.setattr("wavebound.core.dsd_decoder.run", fake_run)
     attempt = convert_window(container_info(path), settings, 0, 1, lambda x: None)
     assert attempt.status == "Passed" and attempt.warnings == ["warning only"]
     assert attempt.frames == 20000
@@ -253,7 +253,7 @@ def test_premature_successful_eof_is_failure(tmp_path, settings, monkeypatch):
         kwargs["consume"](wave_bytes(frames=20000))
         return CommandResult(b"", "")
 
-    monkeypatch.setattr("music_project.core.dsd_decoder.run", fake_run)
+    monkeypatch.setattr("wavebound.core.dsd_decoder.run", fake_run)
     f, scope = diagnose_dsd(container_info(path), replace(settings, dsd_mode="full"))
     assert f["dsd_integrity"].status == "Failed"
     assert not scope["complete_file"]
@@ -317,7 +317,7 @@ def test_analysis_integration(tmp_path, settings):
 
 
 def test_real_dsd256_recording(settings):
-    path = os.environ.get("MUSIC_PROJECT_DSD_FIXTURE")
+    path = os.environ.get("WAVEBOUND_DSD_FIXTURE")
     if not path:
         pytest.skip("No user-supplied real DSD recording; real DSD256 validation pending")
     result, context = analyze(path, replace(settings, dsd_mode="full", timeout=600))
@@ -360,7 +360,7 @@ def test_cancel_dsd_and_bad_settings_preserve_metadata(tmp_path, settings):
 
 
 def test_known_output_length_detects_whole_frame_truncation():
-    from music_project.core.dsd_decoder import FloatWaveStream
+    from wavebound.core.dsd_decoder import FloatWaveStream
 
     parser = FloatWaveStream(352800, 2, lambda x: None)
     parser.feed(wave_bytes()[:-8])

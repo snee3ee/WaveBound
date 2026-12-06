@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy import signal
 
-from music_project.core.pcm import peaks, quantization, spectral_findings, spectrogram
+from wavebound.core.pcm import peaks, quantization, spectral_findings, spectrogram
 
 
 def test_direct_padding(make_context):

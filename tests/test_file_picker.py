@@ -5,9 +5,9 @@ import sys
 
 import pytest
 
-from music_project.core.models import AudioError
-from music_project.core.subprocess_utils import CommandResult, run
-from music_project.ui import file_picker
+from wavebound.core.models import AudioError
+from wavebound.core.subprocess_utils import CommandResult, run
+from wavebound.ui import file_picker
 
 
 @pytest.mark.parametrize("path", ["C:/Музыка/日本語.flac", None, ""])

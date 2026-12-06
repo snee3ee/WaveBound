@@ -8,13 +8,13 @@ import numpy as np
 import pytest
 from scipy import signal
 
-from music_project.core.analysis import analyze
-from music_project.core.compare import compare_pcm
-from music_project.core.decoder import PCMContext, canonical_hash
-from music_project.core.library import Library, duplicate_groups
-from music_project.core.pcm import spectral_findings
-from music_project.core.probe import probe
-from music_project.core.subprocess_utils import run
+from wavebound.core.analysis import analyze
+from wavebound.core.compare import compare_pcm
+from wavebound.core.decoder import PCMContext, canonical_hash
+from wavebound.core.library import Library, duplicate_groups
+from wavebound.core.pcm import spectral_findings
+from wavebound.core.probe import probe
+from wavebound.core.subprocess_utils import run
 
 
 def test_streaming_does_not_collect_full_pcm():
@@ -99,7 +99,7 @@ def test_future_database_schema_preserved(tmp_path):
     database = tmp_path / "future.sqlite3"
     with sqlite3.connect(database) as db:
         db.execute("PRAGMA user_version=99")
-    from music_project.core.models import AudioError
+    from wavebound.core.models import AudioError
 
     with pytest.raises(AudioError, match="schema version"):
         Library(database)

@@ -1,7 +1,7 @@
 
 ---
 name: audio-forensics
-description: Validate audio forensic algorithms, signal-processing methods, technical classifications, and known-ground-truth tests in Music Project.
+description: Validate audio forensic algorithms, signal-processing methods, technical classifications, and known-ground-truth tests in WaveBound.
 ---
 
 # Audio Forensics Validation

@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 from scipy.signal import lfilter
 
-from music_project.core.probe import probe
-from music_project.core.technical_analysis import measure_technical
+from wavebound.core.probe import probe
+from wavebound.core.technical_analysis import measure_technical
 
 
 def independent_meter_48k(samples, weights):

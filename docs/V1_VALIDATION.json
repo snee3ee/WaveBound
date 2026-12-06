@@ -360,37 +360,37 @@
   },
   "unchanged_preexisting_ui_and_configuration_sources": [
     {
-      "path": "music_project\\ui\\analyzer.py",
+      "path": "wavebound\\ui\\analyzer.py",
       "sha256": "a069b6d56384d6473e6afa9d20188babfc2bbb3a75d5028a42ec265ccbfe5dba",
       "unchanged": true
     },
     {
-      "path": "music_project\\ui\\album_sources.py",
+      "path": "wavebound\\ui\\album_sources.py",
       "sha256": "9182bad57032f29d458461f11de678bb09a43310fc7ed04a84d953dea4a23237",
       "unchanged": true
     },
     {
-      "path": "music_project\\ui\\shared.py",
+      "path": "wavebound\\ui\\shared.py",
       "sha256": "95e179cd868d89e96dba564524fc79e504a63cbe67a617c4baf074fc423c5484",
       "unchanged": true
     },
     {
-      "path": "music_project\\ui\\library.py",
+      "path": "wavebound\\ui\\library.py",
       "sha256": "ab44e44e225aa8a09a11913115970a85248fe869f20062bfca5606830212315d",
       "unchanged": true
     },
     {
-      "path": "music_project\\ui\\duplicates.py",
+      "path": "wavebound\\ui\\duplicates.py",
       "sha256": "469a52aaba89c9b4a0b2b0caa89524637cce142f7398e4cdf114bb116f55b47b",
       "unchanged": true
     },
     {
-      "path": "music_project\\ui\\compare.py",
+      "path": "wavebound\\ui\\compare.py",
       "sha256": "275d5992a00b11cb5406a2f655a9107bf5c417a5a0f89471c285a3dd6ad347b1",
       "unchanged": true
     },
     {
-      "path": "music_project\\ui\\archive.py",
+      "path": "wavebound\\ui\\archive.py",
       "sha256": "cb3cdd178dc4929a83d0223cbcc35fafcfb142ce0fdcf7d1e3b8c821fa35a8bf",
       "unchanged": true
     },

@@ -4,8 +4,8 @@ import struct
 
 import pytest
 
-from music_project.core.dsd_container import inspect_dsd
-from music_project.core.models import AudioInfo
+from wavebound.core.dsd_container import inspect_dsd
+from wavebound.core.models import AudioInfo
 
 
 def chunk(tag, body):

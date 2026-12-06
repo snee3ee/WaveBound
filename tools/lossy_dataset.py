@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 
-from music_project.core.subprocess_utils import run
+from wavebound.core.subprocess_utils import run
 
 
 def encoder_capabilities(settings):

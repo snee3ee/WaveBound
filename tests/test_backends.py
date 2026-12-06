@@ -4,13 +4,13 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from music_project.core.analysis import analyze
-from music_project.core.config import Settings
-from music_project.core.decoder import PCMContext, canonical_hash, verify_decode
-from music_project.core.models import AudioError
-from music_project.core.pcm import loudness, spectral_findings
-from music_project.core.probe import probe
-from music_project.core.subprocess_utils import run
+from wavebound.core.analysis import analyze
+from wavebound.core.config import Settings
+from wavebound.core.decoder import PCMContext, canonical_hash, verify_decode
+from wavebound.core.models import AudioError
+from wavebound.core.pcm import loudness, spectral_findings
+from wavebound.core.probe import probe
+from wavebound.core.subprocess_utils import run
 
 
 def test_unicode_probe_and_loudness(tone, settings):

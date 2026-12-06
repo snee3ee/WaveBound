@@ -6,12 +6,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from music_project.core.cue import open_cue, track_source
-from music_project.core.decoder import PCMContext
-from music_project.core.files import file_hash
-from music_project.core.probe import probe
-from music_project.core.source_extract import prepare_cue_track
-from music_project.core.sources import analyze_source
+from wavebound.core.cue import open_cue, track_source
+from wavebound.core.decoder import PCMContext
+from wavebound.core.files import file_hash
+from wavebound.core.probe import probe
+from wavebound.core.source_extract import prepare_cue_track
+from wavebound.core.sources import analyze_source
 
 
 @pytest.mark.parametrize("rate", [32000, 44100, 88200, 96000])

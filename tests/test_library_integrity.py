@@ -3,9 +3,9 @@ import shutil
 
 import pytest
 
-from music_project.core.integrity import create_manifest, verify_manifest
-from music_project.core.library import Library, audit_metadata, duplicate_groups, overview
-from music_project.core.models import AudioError
+from wavebound.core.integrity import create_manifest, verify_manifest
+from wavebound.core.library import Library, audit_metadata, duplicate_groups, overview
+from wavebound.core.models import AudioError
 
 
 def test_recursive_incremental_duplicates_and_removed(tone, tmp_path, encode, settings):
@@ -100,7 +100,7 @@ def test_manifest_transfer_and_changes(tmp_path):
 )
 def test_manifest_rejects_unsafe_paths(tmp_path, path):
     manifest = {
-        "schema": "music-project-sha256-v1",
+        "schema": "wavebound-sha256-v1",
         "files": [{"path": path, "size": 1, "sha256": "0" * 64}],
     }
     with pytest.raises(AudioError):
